@@ -1,0 +1,41 @@
+<div class="container">
+  <h1 class="title">TODOを編集</h1>
+  
+  <div class="card">
+    <div class="card-body">
+      <%= form_with model: @todo, local: true, class: "todo-form" do |form| %>
+        <% if @todo.errors.any? %>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <% @todo.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="form-group">
+          <%= form.label :title, "タイトル", class: "form-label" %>
+          <%= form.text_field :title, class: "form-control", placeholder: "TODOのタイトルを入力してください" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :description, "説明", class: "form-label" %>
+          <%= form.text_area :description, class: "form-control", rows: 3, placeholder: "詳細な説明（任意）" %>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            <%= form.check_box :completed, class: "form-check-input" %>
+            <%= form.label :completed, "完了済み", class: "form-check-label" %>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <%= form.submit "更新", class: "btn btn-primary" %>
+          <%= link_to "キャンセル", todos_path, class: "btn btn-secondary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
